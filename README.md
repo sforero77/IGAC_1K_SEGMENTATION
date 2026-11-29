@@ -284,6 +284,19 @@ IGAC_1K_SEGMENTATION/
 
 ---
 
+## ⬇️ Pesos y vectores publicados
+
+El modelo final y sus salidas están en el release [`v1.0-pesos`](https://github.com/sforero77/IGAC_1K_SEGMENTATION/releases/tag/v1.0-pesos):
+
+| Archivo | Tamaño | Qué es |
+|---|---|---|
+| `deeplabv3plus_igac.dlpk` | 100 MB | DeepLabv3+ (ResNet-50), 9 clases, listo para *Classify Pixels Using Deep Learning* en ArcGIS Pro |
+| `vectores_igac_1k_cc-by-4.0.zip` | 4 MB | Construcción y bosque predichos en los cuatro municipios, en GeoPackage (EPSG:9377) |
+
+Los pesos y los vectores van bajo **CC BY 4.0**, no MIT (ver [Licencia](#-licencia)).
+
+---
+
 ## 📦 Datos pesados (Google Drive)
 
 Por restricciones de tamaño de GitHub, los siguientes recursos se distribuyen aparte por Google Drive (enlace contactando al autor):
@@ -297,9 +310,9 @@ Por restricciones de tamaño de GitHub, los siguientes recursos se distribuyen a
 | Mosaicos | ~7 GB | `results/mosaicos/` |
 | Postprocessed (subset) | ~4.8 GB | `results/test_evaluation/deeplabv3_postprocessed*/` |
 | Checkpoints entrenados | ~700 MB | `models/checkpoints/` |
-| Paquete DLPK | ~430 MB | `dlpk_output/` + `deeplabv3plus_igac.dlpk` |
+| Paquete DLPK | ~100 MB | en el [release `v1.0-pesos`](https://github.com/sforero77/IGAC_1K_SEGMENTATION/releases/tag/v1.0-pesos) |
 | Figuras de la tesis | ~73 MB | `results/figures/` |
-| Capas vectoriales GPKG | ~50 MB | `results/vectores/` |
+| Capas vectoriales GPKG (construcción y bosque) | ~4 MB | en el [release `v1.0-pesos`](https://github.com/sforero77/IGAC_1K_SEGMENTATION/releases/tag/v1.0-pesos) |
 | Logs de TensorBoard | ~500 MB | `logs/tensorboard/` |
 
 > Las figuras y vectores se pueden **regenerar localmente** ejecutando los scripts en `scripts/03_evaluation/` y `scripts/04_deployment/` una vez descargados los datos crudos y los checkpoints.
@@ -389,4 +402,9 @@ Director: Prof. Rubén Medina.
 
 ## 📜 Licencia
 
-Código liberado bajo licencia **MIT** (ver archivo [`LICENSE`](LICENSE)). Los datos crudos del IGAC están sujetos a los términos de uso del Instituto Geográfico Agustín Codazzi.
+- **Código:** licencia **MIT** (ver [`LICENSE`](LICENSE)).
+- **Pesos del modelo y vectores predichos:** licencia **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)**, porque son obra derivada de datos del IGAC.
+
+> Modelo entrenado con Ortoimágenes (Orto10) y Cartografía Básica 1:1.000 (Carto1000) del Instituto Geográfico Agustín Codazzi (IGAC), municipios de Madrid, Mosquera, Tabio y Tocancipá (Cundinamarca), bajo licencia CC BY 4.0 (Resolución IGAC 616 de 2020). Los pesos y las predicciones son obra derivada: no son cartografía oficial ni están avalados por el IGAC. Encoder ResNet-50 preentrenado en ImageNet (torchvision), sujeto a los términos de ImageNet.
+
+Las ortofotos y la cartografía del IGAC no se redistribuyen en este repositorio.
